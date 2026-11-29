@@ -72,6 +72,34 @@
       <p id="aucune" class="gris" hidden>Vous n'avez pas encore d'annonce.</p>
     </section>
 
+    <!-- Compte bancaire (versements) -->
+    <section class="carte-espace" id="bloc-banque" hidden>
+      <div class="verif-entete">
+        <div>
+          <h2>Compte bancaire</h2>
+          <p id="banque-texte" class="gris"></p>
+        </div>
+        <span class="badge" id="banque-badge"></span>
+      </div>
+      <form id="f-banque" novalidate>
+        <div class="champs">
+          <label class="champ">Titulaire du compte<input type="text" name="titulaire" required maxlength="120" autocomplete="name" placeholder="Nom tel qu'il figure sur le compte"></label>
+          <label class="champ">Pays de la banque
+            <select name="pays_banque" required>
+              <option value="">Choisir…</option>
+              <optgroup label="Europe (IBAN)"><option>France</option><option>Suisse</option><option>Belgique</option><option>Luxembourg</option><option>Espagne</option><option>Portugal</option><option>Italie</option><option>Grèce</option><option>Allemagne</option><option>Autriche</option><option>Pays-Bas</option><option>Croatie</option><option>Royaume-Uni</option><option>Irlande</option><option>Autre pays (IBAN)</option></optgroup><optgroup label="Afrique du Nord"><option>Maroc</option><option>Tunisie</option></optgroup><optgroup label="Amérique"><option>États-Unis</option><option>Canada</option><option>Mexique</option><option>Brésil</option><option>Argentine</option><option>Chili</option><option>Colombie</option><option>Pérou</option><option>Autre pays d'Amérique</option></optgroup>
+            </select>
+          </label>
+          <label class="champ"><span id="banque-l-numero">IBAN ou RIB</span><input type="text" name="numero" required maxlength="50" autocomplete="off" spellcheck="false" placeholder="FR76 3000 6000 0112 3456 7890 189"></label>
+          <label class="champ">BIC / SWIFT <span class="facultatif">(facultatif)</span><input type="text" name="bic" maxlength="11" autocomplete="off" spellcheck="false" placeholder="Ex. : BNPAFRPP"></label>
+          <label class="champ">Nom de la banque <span class="facultatif">(facultatif)</span><input type="text" name="nom_banque" maxlength="120"></label>
+        </div>
+        <p class="gris" style="margin-top:14px">🔒 Vos coordonnées bancaires sont envoyées de façon chiffrée et ne sont jamais visibles sur le site. Elles servent uniquement à vous verser vos revenus.</p>
+        <div class="actions"><span></span><button class="btn" type="submit">Enregistrer mon compte bancaire</button></div>
+        <p class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
     <!-- Profil -->
     <section class="carte-espace">
       <h2>Mes informations</h2>
@@ -96,6 +124,6 @@
 <script src="assets/devise.js?v=20261116a"></script>
 <script src="assets/config.js?v=20261108a"></script>
 <script src="assets/auth.js?v=20261109a"></script>
-<script src="assets/espace.js?v=20261108a"></script>
+<script src="assets/espace.js?v=20261129a"></script>
 </body>
 </html>
