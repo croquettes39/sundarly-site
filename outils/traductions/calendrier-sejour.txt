@@ -1,0 +1,7 @@
+K:Mois précédent ¦ Previous month ¦ Mes anterior ¦ Mês anterior ¦ Vorheriger Monat ¦ Mese precedente ¦ Vorige maand
+K:Mois suivant ¦ Next month ¦ Mes siguiente ¦ Mês seguinte ¦ Nächster Monat ¦ Mese successivo ¦ Volgende maand
+K:Choisissez votre date d'arrivée ¦ Choose your check-in date ¦ Elige tu fecha de llegada ¦ Escolha a data de chegada ¦ Wählen Sie Ihr Anreisedatum ¦ Scegli la data di arrivo ¦ Kies je aankomstdatum
+K:Choisissez votre date de départ ¦ Choose your check-out date ¦ Elige tu fecha de salida ¦ Escolha a data de partida ¦ Wählen Sie Ihr Abreisedatum ¦ Scegli la data di partenza ¦ Kies je vertrekdatum
+K:Des nuits sont déjà prises entre ces dates ¦ Some nights between these dates are already taken ¦ Algunas noches entre estas fechas ya están ocupadas ¦ Algumas noites entre estas datas já estão ocupadas ¦ Einige Nächte zwischen diesen Daten sind bereits belegt ¦ Alcune notti tra queste date sono già occupate ¦ Sommige nachten tussen deze datums zijn al bezet
+K:Déjà pris ¦ Already taken ¦ Ya ocupado ¦ Já ocupado ¦ Bereits belegt ¦ Già occupato ¦ Al bezet
+K:Ces dates ne sont plus disponibles. Choisissez d'autres dates. ¦ These dates are no longer available. Choose other dates. ¦ Estas fechas ya no están disponibles. Elige otras fechas. ¦ Estas datas já não estão disponíveis. Escolha outras datas. ¦ Diese Daten sind nicht mehr verfügbar. Wählen Sie andere Daten. ¦ Queste date non sono più disponibili. Scegli altre date. ¦ Deze datums zijn niet meer beschikbaar. Kies andere datums.

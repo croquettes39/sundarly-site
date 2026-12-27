@@ -10,7 +10,7 @@
   // Page dans une autre langue : /en/logement/<slug>, /es/logement/<slug>…
   var PREFIXE = (location.pathname.match(/^\/(en|es|pt|de|it|nl)(?=\/)/) || [""])[0];
   var SLUG = (location.pathname.replace(/^\/(en|es|pt|de|it|nl)(?=\/)/, "").match(/^\/logement\/([a-z0-9-]+)\/?$/i) || [])[1] || "";
-  var A = null, ACCES = null;
+  var A = null, ACCES = null, PRISES = [];
 
   var ANNULATION = {
     souple: ["Souple", "Annulation gratuite jusqu'à 24 h avant l'arrivée : remboursement intégral."],
@@ -41,7 +41,10 @@
           var q = new URLSearchParams(location.search); q.delete("id");
           history.replaceState(null, "", PREFIXE + "/logement/" + A.slug + (q.toString() ? "?" + q : "") + location.hash);
         }
-        rendre();
+        // dates déjà prises (réservations et dates bloquées) : barrées dans le calendrier
+        return client.rpc("dates_indisponibles", { p_annonce: ID }).then(function (d) {
+          PRISES = (!d.error && d.data) || [];
+        }, function () { PRISES = []; }).then(rendre);
       });
     });
   }).catch(function (e) { console.error(e); $("chargement").textContent = "Impossible de charger ce logement pour le moment."; });
@@ -164,6 +167,47 @@
       return "<li><span>" + esc(jm(x.debut) + " – " + jm(x.fin)) + "</span> <strong>" + esc(V.prix(x.prix, A.devise)) + "</strong> <span>par nuit</span></li>";
     }).join("") + "</ul></div>";
   }
+  // ---------- Calendrier du séjour : les nuits prises sont barrées et non cliquables ----------
+  var CAL = { ouvert: false, mois: "", msg: "" };
+  function jour(d, n) { var x = new Date(d + "T00:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+  function aujourdhui() { var d = new Date(); return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10); }
+  function nuitPrise(d) { return PRISES.some(function (x) { return d >= x.debut && d < x.fin; }); }
+  function sejourLibre(a, b) { return !PRISES.some(function (x) { return x.debut < b && x.fin > a; }); }
+  function premierJourLibre() { var d = aujourdhui(); for (var i = 0; i < 730 && nuitPrise(d); i++) d = jour(d, 1); return d; }
+  function langueDates() { return (window.SUNDARLY_LANGUE && window.SUNDARLY_LANGUE()) || "fr"; }
+  function dateCourte(d) { return d ? new Intl.DateTimeFormat(langueDates(), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : ""; }
+  function calendrier() {
+    var auj = aujourdhui(), m = CAL.mois || (SEJ.arrivee || premierJourLibre()).slice(0, 7), f = new Date(m + "-01T00:00:00Z");
+    CAL.mois = m;
+    var nb = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 0)).getUTCDate(), vide = (f.getUTCDay() + 6) % 7, h = "", choixDepart = SEJ.arrivee && !SEJ.depart;
+    for (var i = 0; i < 7; i++) h += '<span class="cs-sem">' + esc(new Intl.DateTimeFormat(langueDates(), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + i))).slice(0, 2)) + "</span>";
+    for (i = 0; i < vide; i++) h += "<span></span>";
+    for (i = 1; i <= nb; i++) {
+      var d = m + "-" + (i < 10 ? "0" : "") + i, pris = nuitPrise(d);
+      // une nuit prise peut quand même servir de jour de départ
+      var possible = d >= auj && (!pris || (choixDepart && d > SEJ.arrivee && sejourLibre(SEJ.arrivee, d)));
+      h += '<button type="button" data-jour="' + d + '" class="cs-j' + (pris && d >= auj && !possible ? " pris" : "") + (d === SEJ.arrivee || d === SEJ.depart ? " choisi" : SEJ.depart && d > SEJ.arrivee && d < SEJ.depart ? " entre" : "") + '"' + (possible ? "" : " disabled") + ' aria-label="' + esc(dateCourte(d)) + '">' + i + "</button>";
+    }
+    return '<div class="fr-cal"><div class="cs-tete"><button type="button" data-mois="-1" aria-label="Mois précédent"' + (m <= auj.slice(0, 7) ? " disabled" : "") + '>‹</button><strong translate="no">' + esc(new Intl.DateTimeFormat(langueDates(), { month: "long", year: "numeric", timeZone: "UTC" }).format(f)) + '</strong><button type="button" data-mois="1" aria-label="Mois suivant">›</button></div><div class="cs-grille" translate="no">' + h + "</div>" +
+      '<p class="cs-aide" role="status">' + (CAL.msg || (choixDepart ? "Choisissez votre date de départ" : "Choisissez votre date d'arrivée")) + '</p><p class="cs-legende"><s>12</s> <span>Déjà pris</span></p></div>';
+  }
+  function brancherCalendrier(z) {
+    z.querySelectorAll("[data-ouvrir]").forEach(function (b) {
+      b.addEventListener("click", function () { CAL.ouvert = !CAL.ouvert; CAL.msg = ""; CAL.mois = ""; rendreReservation(); });
+    });
+    z.querySelectorAll("[data-mois]").forEach(function (b) {
+      b.addEventListener("click", function () { var x = new Date(CAL.mois + "-01T00:00:00Z"); x.setUTCMonth(x.getUTCMonth() + +b.getAttribute("data-mois")); CAL.mois = x.toISOString().slice(0, 7); rendreReservation(); });
+    });
+    z.querySelectorAll("[data-jour]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = b.getAttribute("data-jour"); CAL.msg = "";
+        if (!SEJ.arrivee || SEJ.depart || d <= SEJ.arrivee) { SEJ.arrivee = d; SEJ.depart = ""; }
+        else if (!sejourLibre(SEJ.arrivee, d)) { CAL.msg = "Des nuits sont déjà prises entre ces dates"; SEJ.arrivee = d; }
+        else { SEJ.depart = d; CAL.ouvert = false; }
+        rendreReservation();
+      });
+    });
+  }
   function rendreReservation() {
     var z = $("reservation"), n = V.nuits(SEJ.arrivee, SEJ.depart);
     var c = n ? V.calculSejour(A, n, SEJ.arrivee, SEJ.animal) : null;
@@ -173,7 +217,6 @@
     if (A.reduction_mois) promos.push("-" + A.reduction_mois + " % dès 28 nuits");
     if (A.reduction_anticipee) promos.push("-" + A.reduction_anticipee + " % en réservant " + (A.anticipee_jours >= 365 ? "1 an" : Math.round(A.anticipee_jours / 30) + " mois") + " à l'avance");
     if (A.reduction_derniere_minute) promos.push("-" + A.reduction_derniere_minute + " % pour une arrivée dans moins de " + V.pluriel(A.derniere_minute_jours, "jour", "jours"));
-    var min = new Date().toISOString().slice(0, 10);
     var erreur = "";
     var ete = n && (A.nuits_min_ete || A.nuits_max_ete) && [5, 6, 7].indexOf(new Date(SEJ.arrivee + "T12:00:00").getMonth()) >= 0;
     var nMin = ete ? (A.nuits_min_ete || A.nuits_min || 1) : (A.nuits_min || 1);
@@ -182,16 +225,18 @@
     if (n && n < nMin) erreur = "Ce logement se loue " + V.pluriel(nMin, "nuit", "nuits") + " minimum" + quand + ".";
     else if (n && nMax && n > nMax) erreur = "Ce logement se loue " + nMax + " nuits maximum" + quand + ".";
     if (SEJ.voyageurs > A.voyageurs) erreur = "Ce logement accueille " + V.pluriel(A.voyageurs, "voyageur", "voyageurs") + " maximum.";
+    if (n && !sejourLibre(SEJ.arrivee, SEJ.depart)) erreur = "Ces dates ne sont plus disponibles. Choisissez d'autres dates.";
     // Réservations ouvertes dès que le site est ouvert (l'administratrice peut toujours tester)
     var ouvert = ACCES.ouvert || ACCES.admin;
     z.innerHTML =
       '<p class="fr-prix"><strong>' + esc(V.prix(A.prix_nuit, A.devise)) + "</strong> par nuit</p>" + saisons() +
       (promos.length ? '<div class="fr-promos"><strong>🎁 Promotions</strong><ul>' + promos.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul><small>La meilleure s'applique automatiquement.</small></div>" : "") +
-      '<div class="fr-champs"><label><span>Arrivée</span><input type="date" name="arrivee" min="' + min + '" value="' + esc(SEJ.arrivee) + '"></label>' +
-      '<label><span>Départ</span><input type="date" name="depart" min="' + esc(SEJ.arrivee || min) + '" value="' + esc(SEJ.depart) + '"></label>' +
+      '<div class="fr-champs"><button type="button" class="fr-date" data-ouvrir aria-expanded="' + CAL.ouvert + '"><span>Arrivée</span><b translate="no">' + (esc(dateCourte(SEJ.arrivee)) || "–") + "</b></button>" +
+      '<button type="button" class="fr-date" data-ouvrir aria-expanded="' + CAL.ouvert + '"><span>Départ</span><b translate="no">' + (esc(dateCourte(SEJ.depart)) || "–") + "</b></button>" +
+      (CAL.ouvert ? calendrier() : "") +
       '<label class="fr-large"><span>Voyageurs</span><select name="voyageurs">' + Array.from({ length: A.voyageurs }, function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === SEJ.voyageurs ? " selected" : "") + ">" + V.pluriel(i + 1, "voyageur", "voyageurs") + "</option>"; }).join("") + "</select></label>" +
         (A.animaux ? '<label class="fr-large fr-animal"><input type="checkbox" name="animal"' + (SEJ.animal ? " checked" : "") + "><span>Je viens avec un animal" + (A.frais_animaux ? " (+" + esc(V.prix(A.frais_animaux, A.devise)) + ")" : " (gratuit)") + "</span></label>" : '<p class="fr-large fr-animal-non">🐾 Animaux non acceptés</p>') + "</div>" +
-      '<button type="button" class="btn btn-large" id="btn-reserver"' + (ouvert && n && !erreur ? "" : " disabled") + ">" + (ouvert ? (n ? "Réserver" : "Choisissez vos dates") : "Réservations bientôt disponibles") + "</button>" +
+      '<button type="button" class="btn btn-large" id="btn-reserver"' + (ouvert && (!n || !erreur) ? "" : " disabled") + ">" + (ouvert ? (n ? "Réserver" : "Choisissez vos dates") : "Réservations bientôt disponibles") + "</button>" +
       (erreur ? '<p class="fr-erreur">' + esc(erreur) + "</p>" : "") +
       '<p class="mention-verif">🔒 Identité vérifiée obligatoire pour réserver</p>' +
       (c && !erreur ? '<p class="fr-note">Vous ne payez rien pour le moment</p><dl class="fr-detail">' +
@@ -205,12 +250,12 @@
     z.querySelectorAll("input,select").forEach(function (i) {
       i.addEventListener("change", function () {
         SEJ[i.name] = i.name === "voyageurs" ? +i.value : i.type === "checkbox" ? i.checked : i.value;
-        if (i.name === "arrivee" && SEJ.depart && SEJ.depart <= SEJ.arrivee) SEJ.depart = "";
         rendreReservation();
       });
     });
     var br = $("btn-reserver");
-    if (br) br.addEventListener("click", reserver);
+    if (br) br.addEventListener("click", function () { if (n) { reserver(); return; } CAL.ouvert = true; CAL.msg = ""; rendreReservation(); });
+    brancherCalendrier(z);
     var bm = $("barre-mobile");
     bm.innerHTML = "<div><strong>" + esc(c && !erreur ? V.prix(c.total, A.devise) : V.prix(A.prix_nuit, A.devise)) + "</strong> " + (c && !erreur ? "pour " + V.pluriel(n, "nuit", "nuits") : "par nuit") + '<span class="fr-zero-mobile">Aucun frais de service</span></div><a class="btn" href="#reservation">' + (ouvert ? "Réserver" : "Dès le 20 nov.") + "</a>";
   }

@@ -985,3 +985,25 @@ html,body{overflow-x:clip}
 .app-guide span{font-size:14px;line-height:1.45}
 .app-guide strong{display:block;color:var(--encre);font-size:15px}
 .app-guide em{display:block;font-style:normal;font-weight:700;color:var(--rose);margin-top:4px}
+
+/* Calendrier du séjour (fiche logement) */
+.fr-champs .fr-date{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:0;background:transparent;text-align:left;font:inherit;color:var(--encre);cursor:pointer;min-height:58px}
+.fr-champs .fr-date:first-child{border-right:1px solid #B9B0B4}
+.fr-date span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.fr-date b{font-size:14px;font-weight:500}
+.fr-date:focus-visible,.fr-cal button:focus-visible{outline:2px solid #D81B60;outline-offset:-2px}
+.fr-cal{grid-column:1 / -1;border-top:1px solid #B9B0B4;padding:12px}
+.cs-tete{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cs-tete strong{font-size:15px;text-transform:capitalize}
+.cs-tete button{width:40px;height:40px;border:1px solid var(--bord);border-radius:50%;background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--encre)}
+.cs-tete button:disabled{opacity:.3;cursor:default}
+.cs-grille{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
+.cs-sem{font-size:11px;font-weight:700;color:var(--gris);padding:4px 0}
+.cs-j{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;height:40px;padding:0;border-radius:10px;cursor:pointer;color:var(--encre)}
+.cs-j:hover:not(:disabled){background:#FCE4EC}
+.cs-j:disabled{color:#B9B0B4;font-weight:400;cursor:not-allowed}
+.cs-j.pris{text-decoration:line-through}
+.cs-j.entre{background:#FCE4EC;border-radius:0}
+.cs-j.choisi{background:#D81B60;color:#fff}
+.cs-aide{margin:8px 0 0;font-size:13px;font-weight:600;text-align:center}
+.cs-legende{margin:4px 0 0;font-size:12px;color:var(--gris);text-align:center}

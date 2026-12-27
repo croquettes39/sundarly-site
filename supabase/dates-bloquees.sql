@@ -55,3 +55,20 @@ begin
   return json_build_object('annonce', a.id, 'titre', a.titre, 'devise', a.devise, 'nuits', n, 'montant_nuits', base,
     'reduction', red, 'reduction_libelle', lib, 'frais_menage', menage, 'frais_animaux', anim, 'total', total, 'hote_id', a.hote_id);
 end $function$;
+
+-- 27 déc. 2026 : périodes prises affichées dans le calendrier de la fiche (dates seules, rien sur le voyageur)
+create or replace function public.dates_indisponibles(p_annonce uuid)
+returns table(debut date, fin date)
+language sql stable security definer set search_path to 'public' as $$
+  select x.debut, x.fin from (
+    select b.debut, b.fin from public.dates_bloquees b where b.annonce_id = p_annonce
+    union all
+    select r.arrivee, r.depart from public.reservations r where r.annonce_id = p_annonce
+      and (r.statut in ('confirmee','terminee') or (r.statut = 'en_attente' and r.cree_le > now() - interval '30 minutes'))
+  ) x
+  where x.fin > current_date
+    and (public.est_admin() or (public.site_ouvert() and exists (select 1 from public.annonces a where a.id = p_annonce and a.statut = 'en_ligne')))
+  order by x.debut;
+$$;
+revoke all on function public.dates_indisponibles(uuid) from public;
+grant execute on function public.dates_indisponibles(uuid) to anon, authenticated;
