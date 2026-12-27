@@ -80,7 +80,7 @@ def tete(titre, desc, url, jsonld, robots=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/assets/langue.js?v=20261121a"></script>
+<script src="/assets/langue.js?v=20261227a"></script>
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
@@ -118,6 +118,7 @@ SCRIPTS = '''<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.4
 <script src="/assets/config.js?v=20261108a"></script>
 <script src="/assets/auth.js?v=20261109a"></script>
 <script src="/assets/app.js?v=20261109a"></script>
+<script defer src="/assets/bannieres.js?v=20261227a"></script>
 <script src="/assets/voyageurs-commun.js?v=20261121a"></script>
 <script src="/assets/destination.js?v=20261109a"></script>'''
 

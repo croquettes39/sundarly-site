@@ -1,0 +1,65 @@
+K:Publicité ¦ Advertisement ¦ Publicidad ¦ Publicidade ¦ Werbung ¦ Pubblicità ¦ Advertentie
+K:Expert-comptable ¦ Chartered accountant ¦ Experto contable ¦ Contabilista certificado ¦ Wirtschaftsprüfer ¦ Dottore commercialista ¦ Accountant
+K:Commissaire aux comptes ¦ Statutory auditor ¦ Auditor de cuentas ¦ Revisor oficial de contas ¦ Abschlussprüfer ¦ Revisore dei conti ¦ Wettelijk controleur
+K:Investisseurs, entrepreneurs, étrangers ¦ Investors, entrepreneurs, expats ¦ Inversores, emprendedores, extranjeros ¦ Investidores, empreendedores, estrangeiros ¦ Investoren, Unternehmer, Auswanderer ¦ Investitori, imprenditori, stranieri ¦ Investeerders, ondernemers, expats
+K:Investir et s'installer au Maroc, en toute sécurité ¦ Invest and settle in Morocco with confidence ¦ Invertir e instalarse en Marruecos con total seguridad ¦ Investir e instalar-se em Marrocos com total segurança ¦ Sicher in Marokko investieren und sich niederlassen ¦ Investire e stabilirsi in Marocco in tutta sicurezza ¦ Veilig investeren en vestigen in Marokko
+K:Commissariat aux comptes ¦ Statutory audit ¦ Auditoría de cuentas ¦ Revisão legal de contas ¦ Abschlussprüfung ¦ Revisione dei conti ¦ Wettelijke controle
+K:Accompagnement à l'investissement ¦ Investment support ¦ Apoyo a la inversión ¦ Apoio ao investimento ¦ Investitionsbegleitung ¦ Assistenza agli investimenti ¦ Begeleiding bij investeringen
+K:Installation des étrangers au Maroc ¦ Relocation to Morocco ¦ Instalación de extranjeros en Marruecos ¦ Instalação de estrangeiros em Marrocos ¦ Niederlassung in Marokko ¦ Trasferimento in Marocco ¦ Vestiging in Marokko
+K:Recherche de financement ¦ Finding financing ¦ Búsqueda de financiación ¦ Procura de financiamento ¦ Finanzierungssuche ¦ Ricerca di finanziamenti ¦ Financiering zoeken
+K:Prendre rendez-vous ¦ Book an appointment ¦ Pedir cita ¦ Marcar reunião ¦ Termin vereinbaren ¦ Prendi appuntamento ¦ Afspraak maken
+K:Rendez-vous · +# # # # # # ¦ Appointments · +# # # # # # ¦ Citas · +# # # # # # ¦ Reuniões · +# # # # # # ¦ Termin · +# # # # # # ¦ Appuntamenti · +# # # # # # ¦ Afspraak · +# # # # # #
+K:Services, location et prêt ¦ Services, rental and lending ¦ Servicios, alquiler y préstamo ¦ Serviços, aluguer e empréstimo ¦ Dienste, Miete und Verleih ¦ Servizi, noleggio e prestito ¦ Diensten, huren en lenen
+K:entre voisins et pros ¦ between neighbours and pros ¦ entre vecinos y profesionales ¦ entre vizinhos e profissionais ¦ unter Nachbarn und Profis ¦ tra vicini e professionisti ¦ tussen buren en vakmensen
+K:Un besoin ? Partout au Maroc ¦ Need something? All over Morocco ¦ ¿Necesita algo? En todo Marruecos ¦ Precisa de algo? Em todo Marrocos ¦ Brauchen Sie etwas? In ganz Marokko ¦ Serve qualcosa? In tutto il Marocco ¦ Iets nodig? In heel Marokko
+K:Des voisins et des pros ¦ Neighbours and pros ¦ Vecinos y profesionales ¦ Vizinhos e profissionais ¦ Nachbarn und Profis ¦ Vicini e professionisti ¦ Buren en vakmensen
+K:vous dépannent ¦ help you out ¦ le ayudan ¦ ajudam ¦ helfen Ihnen ¦ ti aiutano ¦ helpen u
+K:🔥 Bonbonne de gaz ¦ 🔥 Gas bottle ¦ 🔥 Bombona de gas ¦ 🔥 Botija de gás ¦ 🔥 Gasflasche ¦ 🔥 Bombola del gas ¦ 🔥 Gasfles
+K:🔧 Un plombier ¦ 🔧 A plumber ¦ 🔧 Un fontanero ¦ 🔧 Um canalizador ¦ 🔧 Ein Klempner ¦ 🔧 Un idraulico ¦ 🔧 Een loodgieter
+K:🛠️ Une perceuse ¦ 🛠️ A drill ¦ 🛠️ Un taladro ¦ 🛠️ Um berbequim ¦ 🛠️ Bohrmaschine ¦ 🛠️ Un trapano ¦ 🛠️ Boormachine
+K:🧹 Du ménage ¦ 🧹 Cleaning ¦ 🧹 Limpieza ¦ 🧹 Limpeza ¦ 🧹 Putzhilfe ¦ 🧹 Pulizie ¦ 🧹 Schoonmaak
+K:Ils proposent leur prix, ¦ They name their price, ¦ Ellos proponen su precio, ¦ Eles propõem o preço, ¦ Sie nennen ihren Preis, ¦ Loro propongono il prezzo, ¦ Zij noemen hun prijs,
+K:vous choisissez. ¦ you choose. ¦ usted elige. ¦ você escolhe. ¦ Sie wählen aus. ¦ tu scegli. ¦ u kiest.
+K:Publier ma demande ¦ Post my request ¦ Publicar mi petición ¦ Publicar o meu pedido ¦ Anfrage einstellen ¦ Pubblica la richiesta ¦ Plaats mijn aanvraag
+K:Publier ma demande · allojar.online ¦ Post my request · allojar.online ¦ Publicar petición · allojar.online ¦ Publicar pedido · allojar.online ¦ Anfrage einstellen · allojar.online ¦ Pubblica richiesta · allojar.online ¦ Plaats aanvraag · allojar.online
+K:Envie de gagner de l'argent ? ¦ Want to earn money? ¦ ¿Quiere ganar dinero? ¦ Quer ganhar dinheiro? ¦ Möchten Sie Geld verdienen? ¦ Vuoi guadagnare? ¦ Geld verdienen?
+K:Proposez vos services et louez votre matériel ¦ Offer your services and rent out your gear ¦ Ofrezca sus servicios y alquile su material ¦ Ofereça os seus serviços e alugue o seu material ¦ Bieten Sie Dienste an und vermieten Sie Ihr Material ¦ Offri i tuoi servizi e noleggia la tua attrezzatura ¦ Bied uw diensten aan en verhuur uw materiaal
+K:Entre voisins ¦ Neighbours ¦ Entre vecinos ¦ Entre vizinhos ¦ Unter Nachbarn ¦ Tra vicini ¦ Tussen buren
+K:et pros ¦ and pros ¦ y profesionales ¦ e profissionais ¦ und Profis ¦ e professionisti ¦ en vakmensen
+K:Un besoin ? Des voisins et des pros ¦ Need something? Neighbours and pros ¦ ¿Necesita algo? Vecinos y profesionales ¦ Precisa de algo? Vizinhos e profissionais ¦ Brauchen Sie etwas? Nachbarn und Profis ¦ Serve qualcosa? Vicini e professionisti ¦ Iets nodig? Buren en vakmensen
+K:Particulier ou pro : gagnez de l'argent avec vos services. ¦ Private or pro: earn money with your services. ¦ Particular o profesional: gane dinero con sus servicios. ¦ Particular ou profissional: ganhe dinheiro com os seus serviços. ¦ Privat oder Profi: Verdienen Sie Geld mit Ihren Diensten. ¦ Privato o professionista: guadagna con i tuoi servizi. ¦ Particulier of vakman: verdien geld met uw diensten.
+K:Voyante suisse ¦ Swiss clairvoyant ¦ Vidente suiza ¦ Vidente suíça ¦ Schweizer Hellseherin ¦ Veggente svizzera ¦ Zwitserse helderziende
+K:Fière de ses origines ¦ Proud of her roots ¦ Orgullosa de su origen ¦ Orgulhosa das origens ¦ Stolz auf ihre Herkunft ¦ Fiera delle sue origini ¦ Trots op haar afkomst
+K:Amour · travail · choix de vie ¦ Love · work · life choices ¦ Amor · trabajo · decisiones ¦ Amor · trabalho · escolhas ¦ Liebe · Arbeit · Lebenswege ¦ Amore · lavoro · scelte ¦ Liefde · werk · keuzes
+K:Guidance de mon ¦ A reading about my ¦ Lectura sobre mi ¦ Leitura sobre o meu ¦ Kartenlegung zu meinem ¦ Lettura sul mio ¦ Kaartlegging over mijn
+K:Pense-t-il à moi ? Notre histoire a-t-elle un avenir ? Les cartes ont des réponses. ¦ Is he thinking of me? Do we have a future? The cards have answers. ¦ ¿Piensa en mí? ¿Tiene futuro nuestra historia? Las cartas tienen respuestas. ¦ Ele pensa em mim? A nossa história tem futuro? As cartas têm respostas. ¦ Denkt er an mich? Hat unsere Geschichte eine Zukunft? Die Karten haben Antworten. ¦ Mi pensa? La nostra storia ha un futuro? Le carte hanno risposte. ¦ Denkt hij aan mij? Heeft ons verhaal een toekomst? De kaarten hebben antwoorden.
+K:Amour, travail, choix de vie… les cartes ont des réponses. ¦ Love, work, life choices… the cards have answers. ¦ Amor, trabajo, decisiones… las cartas tienen respuestas. ¦ Amor, trabalho, escolhas… as cartas têm respostas. ¦ Liebe, Arbeit, Lebenswege … die Karten haben Antworten. ¦ Amore, lavoro, scelte… le carte hanno risposte. ¦ Liefde, werk, keuzes… de kaarten hebben antwoorden.
+K:Interroger mon cœur ♥ ¦ Ask my heart ♥ ¦ Consultar mi corazón ♥ ¦ Consultar o meu coração ♥ ¦ Mein Herz befragen ♥ ¦ Interroga il mio cuore ♥ ¦ Vraag het mijn hart ♥
+K:Fait au Maroc, payé en dirhams ¦ Made in Morocco, paid in dirhams ¦ Hecho en Marruecos, pagado en dírhams ¦ Feito em Marrocos, pago em dirhams ¦ In Marokko gemacht, in Dirham bezahlt ¦ Fatto in Marocco, pagato in dirham ¦ Gemaakt in Marokko, betaald in dirham
+K:Des services pros à partir de # dirhams ¦ Professional services from # dirhams ¦ Servicios profesionales desde # dírhams ¦ Serviços profissionais a partir de # dirhams ¦ Profi-Dienste ab # Dirham ¦ Servizi professionali da # dirham ¦ Professionele diensten vanaf # dirham
+K:Site web ¦ Website ¦ Sitio web ¦ Site ¦ Website ¦ Sito web ¦ Website
+K:Montage vidéo ¦ Video editing ¦ Edición de vídeo ¦ Edição de vídeo ¦ Videoschnitt ¦ Montaggio video ¦ Videomontage
+K:Traduction ¦ Translation ¦ Traducción ¦ Tradução ¦ Übersetzung ¦ Traduzione ¦ Vertaling
+K:Voir les services ¦ See the services ¦ Ver los servicios ¦ Ver os serviços ¦ Dienste ansehen ¦ Vedi i servizi ¦ Bekijk de diensten
+K:L'immobilier autrement au Maroc ¦ Real estate in Morocco, done differently ¦ Otra forma de inmobiliaria en Marruecos ¦ Imobiliário em Marrocos, de outra forma ¦ Immobilien in Marokko, mal anders ¦ L'immobiliare in Marocco, in modo diverso ¦ Vastgoed in Marokko, maar dan anders
+K:Achat ¦ Buying ¦ Compra ¦ Compra ¦ Kauf ¦ Acquisto ¦ Aankoop
+K:Vente ¦ Selling ¦ Venta ¦ Venda ¦ Verkauf ¦ Vendita ¦ Verkoop
+K:Location ¦ Rental ¦ Alquiler ¦ Arrendamento ¦ Miete ¦ Affitto ¦ Verhuur
+K:Conciergerie ¦ Property management ¦ Gestión de alquileres ¦ Gestão de alojamento ¦ Objektbetreuung ¦ Gestione immobili ¦ Woningbeheer
+K:Voir les biens ¦ See the properties ¦ Ver los inmuebles ¦ Ver os imóveis ¦ Immobilien ansehen ¦ Vedi gli immobili ¦ Bekijk de woningen
+K:Aucune compétence en montage ¦ No editing skills needed ¦ Sin saber editar ¦ Sem saber editar ¦ Ohne Schnittkenntnisse ¦ Senza saper montare ¦ Geen montagekennis nodig
+K:Votre idée devient une vidéo en quelques minutes ¦ Your idea becomes a video in minutes ¦ Su idea se convierte en vídeo en minutos ¦ A sua ideia torna-se vídeo em minutos ¦ Ihre Idee wird in Minuten zum Video ¦ La tua idea diventa un video in pochi minuti ¦ Uw idee wordt in minuten een video
+K:Voix off ¦ Voice-over ¦ Voz en off ¦ Locução ¦ Voiceover ¦ Voce fuori campo ¦ Voice-over
+K:Sous-titres ¦ Subtitles ¦ Subtítulos ¦ Legendas ¦ Untertitel ¦ Sottotitoli ¦ Ondertitels
+K:Créer ma vidéo gratuite ¦ Create my free video ¦ Crear mi vídeo gratis ¦ Criar o meu vídeo grátis ¦ Gratis-Video erstellen ¦ Crea il mio video gratis ¦ Maak mijn gratis video
+K:# % en ligne et en français ¦ # % online, in French ¦ # % en línea y en francés ¦ # % online e em francês ¦ # % online, auf Französisch ¦ # % online e in francese ¦ # % online, in het Frans
+K:Créez votre LLC américaine à distance ¦ Set up your US LLC remotely ¦ Cree su LLC estadounidense a distancia ¦ Crie a sua LLC americana à distância ¦ Gründen Sie Ihre US-LLC aus der Ferne ¦ Crea la tua LLC americana a distanza ¦ Richt uw Amerikaanse LLC op afstand op
+K:Compte bancaire US ¦ US bank account ¦ Cuenta bancaria en EE. UU. ¦ Conta bancária nos EUA ¦ US-Bankkonto ¦ Conto bancario USA ¦ Amerikaanse bankrekening
+K:Stripe et PayPal ¦ Stripe and PayPal ¦ Stripe y PayPal ¦ Stripe e PayPal ¦ Stripe und PayPal ¦ Stripe e PayPal ¦ Stripe en PayPal
+K:Créer ma LLC ¦ Create my LLC ¦ Crear mi LLC ¦ Criar a minha LLC ¦ Meine LLC gründen ¦ Crea la mia LLC ¦ Mijn LLC oprichten
+K:Création de sites internet ¦ Website design ¦ Creación de sitios web ¦ Criação de sites ¦ Webdesign ¦ Creazione di siti web ¦ Websites op maat
+K:Votre site internet, clé en main ¦ Your website, ready to go ¦ Su sitio web, llave en mano ¦ O seu site, chave na mão ¦ Ihre Website, schlüsselfertig ¦ Il tuo sito web, chiavi in mano ¦ Uw website, kant-en-klaar
+K:Site vitrine ¦ Business website ¦ Web corporativa ¦ Site institucional ¦ Firmenwebsite ¦ Sito vetrina ¦ Bedrijfswebsite
+K:Refonte de site ¦ Website redesign ¦ Rediseño web ¦ Renovação de site ¦ Website-Relaunch ¦ Restyling del sito ¦ Website vernieuwen
+K:Référencement Google ¦ Google ranking ¦ Posicionamiento en Google ¦ Posicionamento no Google ¦ Google-Ranking ¦ Posizionamento su Google ¦ Vindbaarheid in Google
+K:Créer mon site ¦ Create my site ¦ Crear mi sitio ¦ Criar o meu site ¦ Website erstellen ¦ Crea il mio sito ¦ Maak mijn website
