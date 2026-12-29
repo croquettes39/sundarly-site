@@ -146,5 +146,7 @@
 .px-videomagik .top img{border-radius:12px}.px-videomagik .side img{border-radius:14px}
 .px-llcfacile{--c:#fff;--k:#E3BC5C;--t:#0B1A33;--cote:linear-gradient(135deg,#1B3A70,#132A52);background:#0B1A33}
 .px-llcfacile .logo i{color:#E3BC5C}
+.px-livres{--c:#fff;--k:#FFD23F;--t:#121D42;--cote:linear-gradient(150deg,#22356F,#17234E);background:#121D42}
+.px-livres .top{height:150px}
 .px-weborion{--c:#0B1E5B;--k:#0B2FA8;--cote:#fff;background:#EAF4FF}
 @media (prefers-reduced-motion:reduce){.cn2c,.cn2c *,.cn2c *::after{animation:none!important}.cn2c .in,.cn2c .logo{opacity:1}.cn2c .ck path{stroke-dashoffset:0}.jen .sky i{display:none}}

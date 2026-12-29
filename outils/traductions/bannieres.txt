@@ -63,3 +63,7 @@ K:Site vitrine ¦ Business website ¦ Web corporativa ¦ Site institucional ¦ F
 K:Refonte de site ¦ Website redesign ¦ Rediseño web ¦ Renovação de site ¦ Website-Relaunch ¦ Restyling del sito ¦ Website vernieuwen
 K:Référencement Google ¦ Google ranking ¦ Posicionamiento en Google ¦ Posicionamento no Google ¦ Google-Ranking ¦ Posizionamento su Google ¦ Vindbaarheid in Google
 K:Créer mon site ¦ Create my site ¦ Crear mi sitio ¦ Criar o meu site ¦ Website erstellen ¦ Crea il mio sito ¦ Maak mijn website
+K:Le guide à garder chez soi ¦ The guide to keep at home ¦ La guía para tener en casa ¦ O guia para ter em casa ¦ Der Ratgeber für zu Hause ¦ La guida da tenere in casa ¦ De gids voor thuis
+K:Vos droits, enfin expliqués simplement ¦ Your rights, finally made simple ¦ Sus derechos, por fin explicados con sencillez ¦ Os seus direitos, finalmente explicados de forma simples ¦ Ihre Rechte, endlich einfach erklärt ¦ I tuoi diritti, finalmente spiegati in modo semplice ¦ Uw rechten, eindelijk eenvoudig uitgelegd
+K:Lettres types ¦ Template letters ¦ Modelos de cartas ¦ Modelos de cartas ¦ Musterbriefe ¦ Lettere tipo ¦ Voorbeeldbrieven
+K:Voir les livres ¦ See the books ¦ Ver los libros ¦ Ver os livros ¦ Bücher ansehen ¦ Vedi i libri ¦ Bekijk de boeken
