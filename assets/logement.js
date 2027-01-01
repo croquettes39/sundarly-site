@@ -10,7 +10,8 @@
   // Page dans une autre langue : /en/logement/<slug>, /es/logement/<slug>…
   var PREFIXE = (location.pathname.match(/^\/(en|es|pt|de|it|nl)(?=\/)/) || [""])[0];
   var SLUG = (location.pathname.replace(/^\/(en|es|pt|de|it|nl)(?=\/)/, "").match(/^\/logement\/([a-z0-9-]+)\/?$/i) || [])[1] || "";
-  var A = null, ACCES = null, PRISES = [];
+  var A = null, ACCES = null, PRISES = [], MOYENS = [];
+  var NOMS_MOYENS = { stripe: "Carte bancaire (Stripe)", paypal: "PayPal", payoneer: "Payoneer", especes: "Espèces à l'arrivée" };
 
   var ANNULATION = {
     souple: ["Souple", "Annulation gratuite jusqu'à 24 h avant l'arrivée : remboursement intégral."],
@@ -44,7 +45,10 @@
         // dates déjà prises (réservations et dates bloquées) : barrées dans le calendrier
         return client.rpc("dates_indisponibles", { p_annonce: ID }).then(function (d) {
           PRISES = (!d.error && d.data) || [];
-        }, function () { PRISES = []; }).then(rendre);
+        }, function () { PRISES = []; }).then(function () {
+          // moyens de paiement du propriétaire ; aucun = paiement en ligne par Sundarly
+          return client.rpc("moyens_annonce", { p_annonce: ID }).then(function (m) { MOYENS = (!m.error && m.data) || []; }, function () { MOYENS = []; });
+        }).then(rendre);
       });
     });
   }).catch(function (e) { console.error(e); $("chargement").textContent = "Impossible de charger ce logement pour le moment."; });
@@ -236,7 +240,10 @@
       (CAL.ouvert ? calendrier() : "") +
       '<label class="fr-large"><span>Voyageurs</span><select name="voyageurs">' + Array.from({ length: A.voyageurs }, function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === SEJ.voyageurs ? " selected" : "") + ">" + V.pluriel(i + 1, "voyageur", "voyageurs") + "</option>"; }).join("") + "</select></label>" +
         (A.animaux ? '<label class="fr-large fr-animal"><input type="checkbox" name="animal"' + (SEJ.animal ? " checked" : "") + "><span>Je viens avec un animal" + (A.frais_animaux ? " (+" + esc(V.prix(A.frais_animaux, A.devise)) + ")" : " (gratuit)") + "</span></label>" : '<p class="fr-large fr-animal-non">🐾 Animaux non acceptés</p>') + "</div>" +
-      '<button type="button" class="btn btn-large" id="btn-reserver"' + (ouvert && (!n || !erreur) ? "" : " disabled") + ">" + (ouvert ? (n ? "Réserver" : "Choisissez vos dates") : "Réservations bientôt disponibles") + "</button>" +
+      (MOYENS.length ? '<fieldset style="border:0;margin:16px 0;padding:0;display:grid;gap:8px"><legend style="font-weight:700;margin-bottom:8px">Comment voulez-vous payer ?</legend>' + MOYENS.map(function (m, i) {
+        return '<label style="display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--bord);border-radius:12px;cursor:pointer"><input type="radio" name="moyen" value="' + m + '"' + ((SEJ.moyen || MOYENS[0]) === m ? " checked" : "") + ' style="width:20px;height:20px;accent-color:#D81B60;flex:0 0 auto"><span>' + esc(NOMS_MOYENS[m] || m) + "</span></label>"; }).join("") +
+        '<p class="fi-gris" style="margin:4px 0 0;font-size:14px">Vous payez directement le propriétaire, après son accord. Sundarly n\'encaisse pas ce séjour et ne peut pas le rembourser.</p></fieldset>' : "") +
+      '<button type="button" class="btn btn-large" id="btn-reserver"' + (ouvert && (!n || !erreur) ? "" : " disabled") + ">" + (ouvert ? (n ? (MOYENS.length ? "Envoyer ma demande" : "Réserver") : "Choisissez vos dates") : "Réservations bientôt disponibles") + "</button>" +
       (erreur ? '<p class="fr-erreur">' + esc(erreur) + "</p>" : "") +
       '<p class="mention-verif">🔒 Identité vérifiée obligatoire pour réserver</p>' +
       (c && !erreur ? '<p class="fr-note">Vous ne payez rien pour le moment</p><dl class="fr-detail">' +
@@ -254,10 +261,10 @@
       });
     });
     var br = $("btn-reserver");
-    if (br) br.addEventListener("click", function () { if (n) { reserver(); return; } CAL.ouvert = true; CAL.msg = ""; rendreReservation(); });
+    if (br) br.addEventListener("click", function () { if (n) { if (!erreur) reserver(); return; } CAL.ouvert = true; CAL.msg = ""; rendreReservation(); });
     brancherCalendrier(z);
     var bm = $("barre-mobile");
-    bm.innerHTML = "<div><strong>" + esc(c && !erreur ? V.prix(c.total, A.devise) : V.prix(A.prix_nuit, A.devise)) + "</strong> " + (c && !erreur ? "pour " + V.pluriel(n, "nuit", "nuits") : "par nuit") + '<span class="fr-zero-mobile">Aucun frais de service</span></div><a class="btn" href="#reservation">' + (ouvert ? "Réserver" : "Dès le 20 nov.") + "</a>";
+    bm.innerHTML = "<div><strong>" + esc(c && !erreur ? V.prix(c.total, A.devise) : V.prix(A.prix_nuit, A.devise)) + "</strong> " + (c && !erreur ? "pour " + V.pluriel(n, "nuit", "nuits") : "par nuit") + '<span class="fr-zero-mobile">Aucun frais de service</span></div><a class="btn" href="#reservation">' + (ouvert ? (MOYENS.length ? "Demander" : "Réserver") : "Dès le 20 nov.") + "</a>";
   }
 
   // Réserver : compte + identité vérifiée obligatoires
@@ -268,12 +275,20 @@
     var b = $("btn-reserver"), zoneErr = document.querySelector("#reservation .fr-erreur-paiement");
     function erreur(t) {
       if (!zoneErr) { zoneErr = document.createElement("p"); zoneErr.className = "fr-erreur fr-erreur-paiement"; b.insertAdjacentElement("afterend", zoneErr); }
-      zoneErr.textContent = t; b.disabled = false; b.textContent = "Réserver";
+      zoneErr.textContent = t; b.disabled = false; b.textContent = MOYENS.length ? "Envoyer ma demande" : "Réserver";
     }
     A2.session().then(function (s) {
       if (!s) { location.href = "/compte.html?mode=inscription&retour=" + encodeURIComponent(ici); return; }
       return A2.profil(s).then(function (p) {
         if (p.statut_verification !== "verifie" && !ACCES.admin) { location.href = "/verification.html?retour=" + encodeURIComponent(ici); return; }
+        if (MOYENS.length) {
+          b.disabled = true; b.textContent = "Envoi de la demande…";
+          return client.rpc("creer_demande", { p_annonce: ID, p_arrivee: SEJ.arrivee, p_depart: SEJ.depart, p_voyageurs: SEJ.voyageurs || 1, p_animal: !!SEJ.animal, p_moyen: SEJ.moyen || MOYENS[0] }).then(function (r) {
+            if (r.error) { erreur(r.error.message || "La demande n'a pas pu être envoyée. Réessayez."); return; }
+            fetch("/api/envoyer-emails", { method: "POST" }).catch(function () {});
+            $("reservation").innerHTML = '<h2>Demande envoyée</h2><p>Le propriétaire a 48 heures pour répondre. Vous ne payez rien pour le moment.</p><p>S\'il accepte, vous signez le contrat, puis vous voyez comment le payer.</p><a class="btn btn-large" href="/reservations.html">Voir mes réservations</a>';
+          });
+        }
         b.disabled = true; b.textContent = "Redirection vers le paiement sécurisé…";
         return fetch("/api/reserver", {
           method: "POST",

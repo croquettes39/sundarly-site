@@ -27,6 +27,7 @@
     })
     .then(function () { afficherProfil(); afficherVerif(); return chargerAnnonces(); })
     .then(function () { return chargerBanque(); })
+    .then(function () { return chargerMoyens(); })
     .then(function () { $("chargement").hidden = true; $("contenu").hidden = false; })
     .catch(function (e) {
       console.error(e);
@@ -125,6 +126,47 @@
     $("bloc-banque").hidden = false;
     return client.rpc("banque_renseignee").then(function (r) { etatBanque(!r.error && r.data === true); });
   }
+  // ---------- Moyens de paiement du propriétaire (paiement direct) ----------
+  function etatMoyens(m) {
+    var ok = !!(m && (m.stripe_lien || m.paypal || m.payoneer || m.especes));
+    $("bloc-banque").hidden = ok; // le RIB ne sert qu'au paiement par Sundarly
+    $("moyens-badge").textContent = ok ? "Paiement direct" : "Paiement par Sundarly";
+    $("moyens-badge").className = "badge " + (ok ? "badge-ok" : "badge-attente");
+    $("moyens-texte").textContent = ok
+      ? "Les voyageurs vous envoient une demande, puis vous paient directement. Pour revenir au paiement par Sundarly, videz toutes les cases."
+      : "Facultatif. Pour l'instant, les voyageurs paient en ligne et Sundarly vous reverse l'argent. Ajoutez votre compte pour être payé directement.";
+  }
+  function chargerMoyens() {
+    if (!ANNONCES.length) return;
+    return client.from("moyens_paiement").select("stripe_lien,paypal,payoneer,especes").eq("hote_id", SESSION.user.id).maybeSingle().then(function (r) {
+      if (r.error) { console.error(r.error); return; }
+      var m = r.data || {}, f = $("f-moyens");
+      ["stripe_lien", "paypal", "payoneer"].forEach(function (n) { f.elements[n].value = m[n] || ""; });
+      f.elements.especes.checked = !!m.especes;
+      etatMoyens(m); $("bloc-moyens").hidden = false;
+    });
+  }
+  var EMAIL = /^[^@\s<>"']+@[^@\s<>"']+\.[A-Za-z]{2,20}$/;
+  $("f-moyens").addEventListener("submit", function (e) {
+    e.preventDefault(); var f = this;
+    var st = f.elements.stripe_lien.value.trim().replace(/[?#].*$/, "").replace(/\/$/, ""), pp = f.elements.paypal.value.trim(), py = f.elements.payoneer.value.trim();
+    if (/(sk|rk|pk)_(live|test)_/.test(st + pp + py)) { msg(f, "erreur", "Ne collez jamais une clé Stripe ici. Il faut seulement le lien de paiement."); return; }
+    if (st && !/^https:/.test(st)) st = "https://" + st.replace(/^http:\/\//, "");
+    if (st && (!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]{6,120}$/.test(st) || /\/test_/.test(st))) { msg(f, "erreur", "Le lien Stripe doit commencer par https://buy.stripe.com/ et ne pas être un lien de test."); return; }
+    if (pp && !EMAIL.test(pp)) {
+      var x = pp.match(/^(?:https?:\/\/)?(?:www\.)?paypal\.(?:me|com\/paypalme)\/([A-Za-z0-9]{1,40})\/?$/i);
+      if (!x) { msg(f, "erreur", "Indiquez votre lien paypal.me ou l'e-mail de votre compte PayPal."); return; }
+      pp = "https://paypal.me/" + x[1];
+    }
+    if (py && !EMAIL.test(py)) { msg(f, "erreur", "Indiquez l'e-mail de votre compte Payoneer."); return; }
+    var m = { hote_id: SESSION.user.id, stripe_lien: st || null, paypal: pp || null, payoneer: py || null, especes: f.elements.especes.checked, modifie_le: new Date().toISOString() };
+    var b = f.querySelector("button[type=submit]"); b.disabled = true; msg(f, "", "Enregistrement…");
+    client.from("moyens_paiement").upsert(m).then(function (r) {
+      b.disabled = false; if (r.error) throw r.error;
+      f.elements.stripe_lien.value = st; f.elements.paypal.value = pp;
+      etatMoyens(m); msg(f, "ok", "Vos moyens de paiement sont enregistrés.");
+    }).catch(function (e2) { console.error(e2); b.disabled = false; msg(f, "erreur", "L'enregistrement n'a pas fonctionné. Réessayez."); });
+  });
   function ibanValide(iban) {
     if (!/^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
     var r = (iban.slice(4) + iban.slice(0, 4)).replace(/[A-Z]/g, function (c) { return String(c.charCodeAt(0) - 55); });

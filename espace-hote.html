@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="/assets/langue.js?v=20270101a"></script>
+<script src="/assets/langue.js?v=20270101b"></script>
 <title>Mon espace hôte – Sundarly</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#D81B60">
@@ -72,6 +72,24 @@
       <p id="aucune" class="gris" hidden>Vous n'avez pas encore d'annonce.</p>
     </section>
 
+    <!-- Paiement direct : les comptes du propriétaire -->
+    <section class="carte-espace" id="bloc-moyens" hidden>
+      <div class="verif-entete"><div><h2>Mes moyens de paiement</h2><p class="gris" id="moyens-texte"></p></div><span class="badge" id="moyens-badge"></span></div>
+      <form id="f-moyens" novalidate>
+        <div class="champs">
+          <label class="champ">Stripe (carte bancaire)<input type="url" name="stripe_lien" maxlength="160" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://buy.stripe.com/…"></label>
+          <label class="champ">PayPal<input type="text" name="paypal" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="paypal.me/… ou e-mail PayPal"></label>
+          <label class="champ">Payoneer<input type="email" name="payoneer" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="E-mail de votre compte Payoneer"></label>
+        </div>
+        <label style="display:flex;gap:12px;align-items:center;margin:18px 0;font-weight:600;cursor:pointer"><input type="checkbox" name="especes" style="width:22px;height:22px;accent-color:#D81B60;flex:0 0 auto"><span>J'accepte les espèces à l'arrivée</span></label>
+        <details style="margin:0 0 12px"><summary style="cursor:pointer;font-weight:600">Comment trouver mon lien Stripe ?</summary>
+          <ol class="gris" style="padding-left:20px;display:grid;gap:6px;margin:10px 0 0"><li>Sur un ordinateur, ouvrez votre compte Stripe, puis « Payment Links ».</li><li>Créez un lien et choisissez « Les clients choisissent le montant à payer ».</li><li>Vérifiez que le montant maximum permet de payer un séjour entier.</li><li>Copiez le lien et collez-le ici. Ne donnez jamais votre mot de passe ni vos clés Stripe.</li></ol></details>
+        <p class="gris">🔒 Le voyageur voit votre compte de paiement seulement après votre accord et la signature du contrat.</p>
+        <div class="actions"><span></span><button class="btn" type="submit">Enregistrer mes moyens de paiement</button></div>
+        <p class="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
     <!-- Compte bancaire (versements) -->
     <section class="carte-espace" id="bloc-banque" hidden>
       <div class="verif-entete">
@@ -103,7 +121,7 @@
     <!-- Profil -->
     <section class="carte-espace">
       <h2>Mes informations</h2>
-      <p class="gris">Elles ne sont jamais affichées sur vos annonces. Le voyageur reçoit votre téléphone et votre e-mail uniquement après une réservation confirmée et payée.</p>
+      <p class="gris">Elles ne sont jamais affichées sur vos annonces. Le voyageur reçoit votre téléphone et votre e-mail uniquement après une réservation confirmée.</p>
       <form id="f-profil" novalidate>
         <div class="champs">
           <label class="champ">Prénom<input type="text" name="prenom" required maxlength="80" autocomplete="given-name"></label>
@@ -124,6 +142,6 @@
 <script src="assets/devise.js?v=20261116a"></script>
 <script src="assets/config.js?v=20261108a"></script>
 <script src="assets/auth.js?v=20261109a"></script>
-<script src="assets/espace.js?v=20261129a"></script>
+<script src="assets/espace.js?v=20270101b"></script>
 </body>
 </html>

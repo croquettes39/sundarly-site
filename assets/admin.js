@@ -215,7 +215,8 @@
       if (!l.length) { z.innerHTML = '<p class="vide">Aucune réservation payée pour le moment.</p>'; return; }
       z.innerHTML = l.map(function (c) {
         var etat = c.accepte_le ? '<span class="badge badge-ok">Accepté le ' + date(c.accepte_le, true) + "</span>"
-          : c.statut === "annulee" ? '<span class="badge badge-refus">Annulé · à rembourser</span>'
+          : c.statut === "annulee" ? '<span class="badge badge-refus">' + (c.mode === "direct" ? "Annulé (paiement direct)" : "Annulé · à rembourser") + "</span>"
+          : c.statut === "demande" ? '<span class="badge badge-cours">Demande en attente (paiement direct)</span>'
           : '<span class="badge badge-cours">En attente · limite ' + date(c.limite, true) + "</span>";
         return '<div class="carte-espace"><p><strong>' + esc(c.titre) + '</strong></p><p class="gris petit">' + esc(c.voyageur) + " chez " + esc(c.hote) + " · du " + date(c.arrivee) + " au " + date(c.depart) + "</p>" + etat +
           ' <a class="pilule" href="contrat.html?id=' + encodeURIComponent(c.id) + '" target="_blank" rel="noopener">Voir le contrat</a></div>';

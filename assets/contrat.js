@@ -44,6 +44,11 @@
       DATE_ACCEPTATION: c.accepte_le ? esc(dateHeure(c.accepte_le)) : "—",
       PREUVE: c.preuve ? "Compte vérifié · réf. " + esc(c.preuve) : "—"
     };
+    if (c.mode === "direct") {
+      gabarit = gabarit.replace(", encaisse le paiement de façon sécurisée et peut accompagner", " et peut accompagner")
+        .replace("Les informations d'identité figurant", "Le voyageur paie directement le propriétaire : Sundarly n'encaisse pas le prix du séjour et ne peut pas le rembourser. En cas d'annulation, le remboursement est fait par le propriétaire. Les informations d'identité figurant")
+        .replace(/Ce contrat est présenté au voyageur immédiatement après le paiement\.[\s\S]*?intégralement remboursé\.<\/strong>/, "Ce contrat est présenté au voyageur après l'accord du propriétaire. <strong>La réservation n'est définitivement confirmée qu'une fois ce contrat accepté.</strong> Le voyageur doit l'accepter <strong>dans les 48 heures</strong>. Sans acceptation dans ce délai, la réservation est annulée.");
+    }
     return gabarit.replace(/\{\{(\w+)\}\}/g, function (m, k) { return V[k] != null ? V[k] : ""; });
   }
 
@@ -60,7 +65,7 @@
       if (num.length < 4) { d.querySelector("#err").textContent = "Indiquez le numéro de votre pièce d'identité."; return; }
       b.disabled = true; b.textContent = "Enregistrement…";
       client.rpc("accepter_contrat", { p_reservation: ID, p_numero_piece: num, p_navigateur: navigator.userAgent })
-        .then(function (r) { if (r.error) throw r.error; charger(); window.scrollTo(0, 0); })
+        .then(function (r) { if (r.error) throw r.error; fetch("/api/envoyer-emails", { method: "POST" }).catch(function () {}); charger(); window.scrollTo(0, 0); })
         .catch(function (e) { console.error(e); d.querySelector("#err").textContent = (e && e.message) || "L'acceptation n'a pas pu être enregistrée."; b.disabled = false; b.textContent = "J'accepte le contrat et je confirme ma réservation"; });
     });
     return d;
@@ -83,7 +88,11 @@
       var sig = f.querySelector(".signature");
       var annule = c.statut === "annulee", limite = c.limite ? new Date(c.limite) : null;
       var bandeau = "";
-      if (!c.paye_le && !annule) {
+      if (c.mode === "direct" && !annule) {
+        if (c.statut === "demande") bandeau = '<p class="bandeau-delai"><strong>Demande en attente.</strong> Le propriétaire n\'a pas encore répondu.</p>';
+        else if (!c.accepte_le && limite) bandeau = '<p class="bandeau-delai">' + (c.role === "voyageur" ? "<strong>Dernière étape :</strong> signez ce contrat en bas de la page avant le " + esc(dateHeure(limite)) + ". Vous verrez ensuite comment payer le propriétaire." : "En attente de la signature du voyageur (avant " + esc(dateHeure(limite)) + ").") + "</p>";
+        else if (c.accepte_le && c.role === "voyageur") bandeau = '<p class="bandeau-delai" style="background:#E8F6EE;color:#14532D">✓ <strong>Contrat signé.</strong> <a href="reservations.html">Voir comment payer le propriétaire</a></p>';
+      } else if (!c.paye_le && !annule) {
         bandeau = '<p class="bandeau-delai">⏳ <strong>Paiement en cours de vérification…</strong> Cette page se met à jour automatiquement.</p>';
         if (ESSAIS++ < 8) setTimeout(function () { (SESSION_STRIPE ? confirmerPaiement() : Promise.resolve()).then(charger); }, 3000);
       } else if (annule) bandeau = '<p class="bandeau-delai bandeau-annule"><strong>Réservation annulée.</strong> ' + esc(c.motif_annulation || "") + "</p>";
@@ -92,7 +101,7 @@
       if (c.accepte_le && SESSION_STRIPE) bandeau = '<p class="bandeau-delai" style="background:#E8F6EE;color:#14532D">✓ <strong>Réservation confirmée !</strong> Retrouvez-la à tout moment dans « Mes réservations ».</p>';
       if (bandeau) f.insertAdjacentHTML("afterbegin", bandeau);
       if (!c.accepte_le) {
-        if (c.role === "voyageur" && !annule && c.paye_le) sig.replaceWith(formulaire(c));
+        if (c.role === "voyageur" && !annule && (c.paye_le || (c.mode === "direct" && c.statut === "confirmee"))) sig.replaceWith(formulaire(c));
         else sig.innerHTML = "<h3>Acceptation électronique du voyageur</h3><p>" + (annule ? "Contrat non accepté." : "Pas encore accepté par le voyageur.") + "</p>";
       }
       // Compte à rebours des 5 minutes pour signer
