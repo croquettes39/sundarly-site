@@ -40,7 +40,7 @@
     if (m.indexOf("email not confirmed") >= 0) return "Votre e-mail n'est pas encore confirmé : cliquez sur le lien reçu par e-mail (pensez aux spams).";
     if (m.indexOf("already registered") >= 0 || m.indexOf("already been registered") >= 0) return "Un compte existe déjà avec cet e-mail. Connectez-vous.";
     if (m.indexOf("rate limit") >= 0) return "Trop de tentatives. Patientez quelques minutes puis réessayez.";
-    if (m.indexOf("password") >= 0) return "Mot de passe trop faible : 8 caractères minimum.";
+    if (m.indexOf("password") >= 0) return "Mot de passe trop faible : 10 caractères minimum.";
     return "Une erreur est survenue. Vérifiez votre connexion et réessayez.";
   }
 

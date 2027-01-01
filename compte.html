@@ -57,7 +57,7 @@
         <option>France</option><option>Suisse</option><option>Belgique</option><option>Maroc</option><option>Tunisie</option><option>Espagne</option><option>Portugal</option><option>Italie</option><option>Allemagne</option><option>Autre pays</option>
       </select>
     </label>
-    <label class="champ">Mot de passe<input type="password" name="mdp" autocomplete="new-password" required minlength="8"><span class="compte-car">8 caractères minimum</span></label>
+    <label class="champ">Mot de passe<input type="password" name="mdp" autocomplete="new-password" required minlength="10"><span class="compte-car">10 caractères minimum</span></label>
     <p class="note-securite"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>Votre téléphone et votre e-mail ne sont jamais affichés sur vos annonces. Ils sont transmis au voyageur uniquement après une réservation confirmée et payée.</span></p>
     <label class="case"><input type="checkbox" name="cgu" required><span>J'ai 18 ans ou plus et j'accepte les <a href="conditions-generales.html" target="_blank">conditions générales</a> et la <a href="confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label>
     <button class="btn btn-large" type="submit">Créer mon compte</button>
@@ -77,7 +77,7 @@
   <!-- Nouveau mot de passe (après le lien reçu par e-mail) -->
   <form id="f-nouveau" class="bloc-compte" novalidate hidden>
     <h1>Choisissez un nouveau mot de passe</h1>
-    <label class="champ">Nouveau mot de passe<input type="password" name="mdp" autocomplete="new-password" required minlength="8"><span class="compte-car">8 caractères minimum</span></label>
+    <label class="champ">Nouveau mot de passe<input type="password" name="mdp" autocomplete="new-password" required minlength="10"><span class="compte-car">10 caractères minimum</span></label>
     <button class="btn btn-large" type="submit">Enregistrer</button>
     <p class="message" role="status" aria-live="polite"></p>
   </form>
@@ -86,6 +86,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/config.js?v=20261108a"></script>
 <script src="assets/auth.js?v=20261109a"></script>
-<script src="assets/compte.js?v=20261108a"></script>
+<script src="assets/compte.js?v=20270101a"></script>
 </body>
 </html>
