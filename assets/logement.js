@@ -236,9 +236,10 @@
       (CAL.ouvert ? calendrier() : "") +
       '<label class="fr-large"><span>Voyageurs</span><select name="voyageurs">' + Array.from({ length: A.voyageurs }, function (_, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === SEJ.voyageurs ? " selected" : "") + ">" + V.pluriel(i + 1, "voyageur", "voyageurs") + "</option>"; }).join("") + "</select></label>" +
         (A.animaux ? '<label class="fr-large fr-animal"><input type="checkbox" name="animal"' + (SEJ.animal ? " checked" : "") + "><span>Je viens avec un animal" + (A.frais_animaux ? " (+" + esc(V.prix(A.frais_animaux, A.devise)) + ")" : " (gratuit)") + "</span></label>" : '<p class="fr-large fr-animal-non">🐾 Animaux non acceptés</p>') + "</div>" +
-      '<button type="button" class="btn btn-large" id="btn-reserver"' + (ouvert && (!n || !erreur) ? "" : " disabled") + ">" + (ouvert ? (n ? "Réserver" : "Choisissez vos dates") : "Réservations bientôt disponibles") + "</button>" +
+      '<button type="button" class="btn btn-large" id="btn-reserver"' + (ouvert && (!n || !erreur) ? "" : " disabled") + ">" + (ouvert ? (n ? "Envoyer ma demande" : "Choisissez vos dates") : "Réservations bientôt disponibles") + "</button>" +
       (erreur ? '<p class="fr-erreur">' + esc(erreur) + "</p>" : "") +
       '<p class="mention-verif">🔒 Identité vérifiée obligatoire pour réserver</p>' +
+      '<div class="ab-paiement"><strong>Vous payez directement le propriétaire</strong><p>Moyens acceptés (exemple) :</p><ul><li>Carte bancaire, sur le Stripe du propriétaire</li><li>Virement ou PayPal</li><li>Espèces à l\'arrivée</li></ul><small>Sundarly n\'encaisse pas votre séjour et ne peut pas vous rembourser. Vérifiez les conditions d\'annulation et demandez un reçu.</small></div>' +
       (c && !erreur ? '<p class="fr-note">Vous ne payez rien pour le moment</p><dl class="fr-detail">' +
         "<div><dt>" + (c.base === Number(A.prix_nuit) * n ? esc(V.prix(A.prix_nuit, A.devise)) + " × " : "") + V.pluriel(n, "nuit", "nuits") + "</dt><dd>" + esc(V.prix(c.base, A.devise)) + "</dd></div>" +
         (c.reduction ? '<div class="fr-reduc"><dt>' + esc(c.libelleReduction) + "</dt><dd>-" + esc(V.prix(c.reduction, A.devise)) + "</dd></div>" : "") +
@@ -254,12 +255,18 @@
       });
     });
     var br = $("btn-reserver");
-    if (br) br.addEventListener("click", function () { if (n) { reserver(); return; } CAL.ouvert = true; CAL.msg = ""; rendreReservation(); });
+    if (br) br.addEventListener("click", function () { if (n) { if (!erreur) essaiDemande(c); return; } CAL.ouvert = true; CAL.msg = ""; rendreReservation(); });
     brancherCalendrier(z);
     var bm = $("barre-mobile");
-    bm.innerHTML = "<div><strong>" + esc(c && !erreur ? V.prix(c.total, A.devise) : V.prix(A.prix_nuit, A.devise)) + "</strong> " + (c && !erreur ? "pour " + V.pluriel(n, "nuit", "nuits") : "par nuit") + '<span class="fr-zero-mobile">Aucun frais de service</span></div><a class="btn" href="#reservation">' + (ouvert ? "Réserver" : "Dès le 20 nov.") + "</a>";
+    bm.innerHTML = "<div><strong>" + esc(c && !erreur ? V.prix(c.total, A.devise) : V.prix(A.prix_nuit, A.devise)) + "</strong> " + (c && !erreur ? "pour " + V.pluriel(n, "nuit", "nuits") : "par nuit") + '<span class="fr-zero-mobile">Aucun frais de service</span></div><a class="btn" href="#reservation">' + (ouvert ? "Demander" : "Dès le 20 nov.") + "</a>";
   }
 
+  // ESSAI : aucun envoi, aucune réservation créée
+  function essaiDemande(c) {
+    var z = $("reservation"), ac = Math.round(c.total * 0.2);
+    z.innerHTML = '<div class="ab-ok"><h3>Demande envoyée (essai)</h3><p>Le propriétaire reçoit vos dates et vous répond. Rien n\'est payé à Sundarly.</p><ol><li>Le propriétaire accepte votre demande.</li><li>Vous recevez ses coordonnées et ses moyens de paiement.</li><li>Sans carte bancaire : acompte de ' + esc(V.prix(ac, A.devise)) + ' maximum (20 %), le reste à l\'arrivée.</li><li>Vous signez le contrat de séjour avec lui.</li></ol><p class="fr-note">Total du séjour : <b>' + esc(V.prix(c.total, A.devise)) + '</b></p><button type="button" class="btn btn-large btn-contour" id="essai-retour">Revenir aux dates</button></div>';
+    $("essai-retour").addEventListener("click", rendreReservation);
+  }
   // Réserver : compte + identité vérifiée obligatoires
   function reserver() {
     var ici = "logement.html?id=" + ID;

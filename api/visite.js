@@ -28,6 +28,7 @@ function appareil(ua) {
 }
 
 module.exports = async function (req, res) {
+  res.statusCode = 204; return res.end(); // essai : aucune statistique enregistrée
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") { res.statusCode = 405; return res.end(); }
   const ua = req.headers["user-agent"] || "";

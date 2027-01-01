@@ -1,6 +1,7 @@
 // Sundarly — crée la réservation (prix calculé par la base) puis la page de paiement Stripe
 const { json, corps, rpc, stripe, jetonDe, origine } = require("./_commun");
 module.exports = async function (req, res) {
+  return json(res, 403, { erreur: "Version d'essai : aucune réservation possible." });
   if (req.method !== "POST") return json(res, 405, { erreur: "Méthode non autorisée" });
   const jeton = jetonDe(req);
   if (!jeton) return json(res, 401, { erreur: "Connectez-vous pour réserver" });
