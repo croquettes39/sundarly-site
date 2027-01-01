@@ -4,7 +4,7 @@
   "titre": "Vacation rentals in {nom}: {types} | Sundarly",
   "titre_court": "Vacation rentals in {nom}, no service fees | Sundarly",
   "logements": "Stays {x}",
-  "vide": "The first stays {x} are coming very soon. You can already book right away in other cities, and hosts get 0 % commission on their first three bookings.",
+  "vide": "The first stays {x} are coming very soon. You can already book right away in other cities, and Sundarly is free for hosts until 31 March 2027.",
   "sejourner": "Staying {x}",
   "types_titre": "Types of stays {q}",
   "ou": "Where to stay {x}?",

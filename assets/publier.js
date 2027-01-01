@@ -361,10 +361,10 @@
   // ---------- Prix ----------
   function majPrix() {
     var p = parseFloat(val("prix_nuit")) || 0, m = parseFloat(val("frais_menage")) || 0;
-    var com = Math.round(p * 0.10 * 100) / 100;
+    var com = 0;
     form.querySelectorAll(".symbole").forEach(function (s) { s.textContent = SYMBOLES[devise()]; });
     $("s-nuit").textContent = montant(p);
-    $("s-com").textContent = "− " + montant(com);
+    $("s-com").textContent = montant(com);
     $("s-menage").textContent = montant(m);
     $("s-total").textContent = montant(p - com + m);
   }

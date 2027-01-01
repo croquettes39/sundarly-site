@@ -80,7 +80,7 @@ def tete(titre, desc, url, jsonld, robots=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/assets/langue.js?v=20261229a"></script>
+<script src="/assets/langue.js?v=20270101a"></script>
 <title>{e(titre)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
@@ -127,7 +127,7 @@ def faq(d):
         qs = "; ".join(f"{n} ({t})" for n, t in champ(d, "quartiers"))
         return [(T("faq1q", d), T("faq1r", d)), (T("faq2q", d), T("faq2r", d, qs=qs)), (T("faq3q", d), champ(d, "saison")),
                 (T("faq4q", d), "Choisissez vos dates et le nombre de voyageurs, puis réservez directement sur Sundarly. Le paiement est sécurisé et les coordonnées de l'hôte vous sont transmises dès que la réservation est confirmée et payée."),
-                (T("faq5q", d), "L'inscription est gratuite. Créez votre compte hôte, publiez votre annonce en quelques minutes et ne payez que 10 % de commission sur le prix des nuits (0 % sur vos 3 premières réservations pendant le lancement). Le ménage vous revient en entier.")]
+                (T("faq5q", d), "L'inscription est gratuite. Créez votre compte hôte, publiez votre annonce en quelques minutes et ne payez aucune commission. Sundarly est gratuit jusqu'au 31 mars 2027.")]
     q = []
     q.append((f"Combien coûte une location de vacances {a_la(d['nom'])} sur Sundarly ?",
               f"Chaque hôte fixe son prix par nuit, et éventuellement des frais de ménage. Sur Sundarly, il n'y a aucun frais de service pour les voyageurs : le prix affiché pour votre logement {a_la(d['nom'])} est le prix que vous payez."))
@@ -137,7 +137,7 @@ def faq(d):
     q.append((f"Comment réserver un logement {a_la(d['nom'])} ?",
               "Choisissez vos dates et le nombre de voyageurs, puis réservez directement sur Sundarly. Le paiement est sécurisé et les coordonnées de l'hôte vous sont transmises dès que la réservation est confirmée et payée."))
     q.append((f"J'ai un logement {a_la(d['nom'])}, comment le proposer sur Sundarly ?",
-              "L'inscription est gratuite. Créez votre compte hôte, publiez votre annonce en quelques minutes et ne payez que 10 % de commission sur le prix des nuits (0 % sur vos 3 premières réservations pendant le lancement). Le ménage vous revient en entier."))
+              "L'inscription est gratuite. Créez votre compte hôte, publiez votre annonce en quelques minutes et ne payez aucune commission. Sundarly est gratuit jusqu'au 31 mars 2027."))
     return q
 
 def page(d):
@@ -199,7 +199,7 @@ def page(d):
     <div class="conteneur">
       <h2>{e(T("logements", d) if L else "Logements " + a_la(d["nom"]))}</h2>
       <div class="grille-logements grille-dest" id="grille-dest"></div>
-      <p class="intro" id="vide-dest">{e(T("vide", d)) if L else "Les premiers logements " + e(a_la(d["nom"])) + " arrivent très bientôt. Vous pouvez déjà réserver de suite dans d'autres villes, et les hôtes profitent de 0 % de commission pendant les trois premières réservations."} <a href="/logements">Voir les logements</a>.</p>
+      <p class="intro" id="vide-dest">{e(T("vide", d)) if L else "Les premiers logements " + e(a_la(d["nom"])) + " arrivent très bientôt. Vous pouvez déjà réserver de suite dans d'autres villes, et Sundarly est gratuit pour les hôtes jusqu'au 31 mars 2027."} <a href="/logements">Voir les logements</a>.</p>
     </div>
   </section>
 
@@ -244,7 +244,7 @@ def page(d):
   <section class="section">
     <div class="conteneur">
       <div class="bandeau-hote-dest">
-        <div><h2>{e(T("hote", d) if L else "Vous avez un logement " + a_la(q) + " ?")}</h2><p>Publiez-le gratuitement et gardez 90 % de vos revenus : 10 % de commission seulement, sur les nuits. 0 % sur vos 3 premières réservations.</p></div>
+        <div><h2>{e(T("hote", d) if L else "Vous avez un logement " + a_la(q) + " ?")}</h2><p>Publiez-le sans commission. Gratuit jusqu'au 31 mars 2027.</p></div>
         <a class="btn" href="/publier">Devenir hôte</a>
       </div>
       <h2 style="margin-top:56px">Destinations à découvrir</h2>

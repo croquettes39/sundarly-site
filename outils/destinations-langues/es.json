@@ -4,7 +4,7 @@
   "titre": "Alquiler vacacional en {nom}: {types} | Sundarly",
   "titre_court": "Alquiler vacacional en {nom}, sin gastos de servicio | Sundarly",
   "logements": "Alojamientos {x}",
-  "vide": "Los primeros alojamientos {x} llegan muy pronto. Ya puedes reservar de inmediato en otras ciudades, y los anfitriones disfrutan de un 0 % de comisión en sus tres primeras reservas.",
+  "vide": "Los primeros alojamientos {x} llegan muy pronto. Ya puedes reservar de inmediato en otras ciudades, y Sundarly es gratis para los anfitriones hasta el 31 de marzo de 2027.",
   "sejourner": "Alojarse {x}",
   "types_titre": "Tipos de alojamiento {q}",
   "ou": "¿Dónde alojarse {x}?",

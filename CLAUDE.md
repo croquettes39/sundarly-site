@@ -32,9 +32,10 @@ Site statique HTML/CSS/JS (pas de framework, pas de build) + fonctions serveur V
 - Le site public est **ouvert** (`reglages.site_ouvert = 'oui'`). Réservations bloquées jusqu'au **20 novembre 2026** (sauf admin pour tester).
 
 ## Règles métier (décidées par Sandra)
-- **Commission 10 %** prise à l'hôte, **sur les nuits uniquement** (pas sur le ménage ni les frais d'animaux). **0 % de frais de service pour le voyageur.**
-- Offre de lancement : **0 % de commission sur les 3 premières réservations des 100 premiers hôtes** (`commission_pour`).
-- Frais Stripe à la charge de Sundarly (pris sur la commission).
+- **Aucune commission** (depuis le 1er janvier 2027 ; `commission_pour` renvoie 0). **0 % de frais de service pour le voyageur.** Sundarly est **gratuit pour tous les hôtes jusqu'au 31 mars 2027**, puis **abonnement mensuel** selon le nombre de logements : Maroc 99 / 199 / 399 DH, Europe 9,90 / 19,90 / 39,90 € (1 / 2 à 5 / 6 et plus), TTC.
+- **Clients LLC Facile** : 12 mois gratuits à partir de leur première annonce en ligne, une seule fois. Une LLC n'est jamais obligatoire.
+- Prévenir les hôtes 30 jours avant la fin de la période gratuite ; aucun abonnement sans leur accord. **L'abonnement par carte n'est pas encore construit** (à faire avant le 31 mars 2027).
+- Projet suivant : paiement direct entre voyageur et hôte (Stripe de l'hôte, PayPal, virement, espèces) avec demande à accepter ; maquette dans la branche `test-abonnement` (ne pas fusionner). En attendant, Sundarly encaisse et reverse 100 %, et les frais Stripe restent à sa charge.
 - **Identité obligatoire** (pièce + numéro + selfie) avant tout : pas d'espace, pas d'annonce, pas de réservation sans vérification ; mise en ligne d'une annonce et réservation seulement si identité **validée** par l'admin (règles en base).
 - **Promotions** type Airbnb : nouvelle annonce -20 % (3 premières réservations), semaine, mois, anticipée, dernière minute ; la plus avantageuse s'applique, pas de cumul.
 - **Frais de ménage** et **frais animaux** (par séjour) fixés par l'hôte ; caution facultative (choix de l'hôte).

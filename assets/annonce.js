@@ -56,7 +56,7 @@
   var MODES = { accueil: "Accueil en personne", boite_cles: "Boîte à clés sécurisée", serrure_code: "Serrure à code", gardien: "Gardien / concierge", autre: "Autre" };
   var STATUTS = {
     en_attente: ["En cours de vérification", "badge-cours", "Notre équipe vérifie votre annonce avant sa mise en ligne. Vous pouvez continuer à la compléter."],
-    validee: ["Validée", "badge-ok", "Votre annonce est validée : elle est réservable de suite, avec 0 % de commission pendant les trois premières réservations."],
+    validee: ["Validée", "badge-ok", "Votre annonce est validée : elle est réservable de suite, sans commission."],
     en_ligne: ["En ligne", "badge-ok", "Votre annonce est visible par les voyageurs."],
     refusee: ["À corriger", "badge-refus", "Votre annonce doit être corrigée (nous vous avons écrit par e-mail). Dès que vous la modifiez, elle repart en vérification."],
     archivee: ["Masquée", "badge-attente", "Votre annonce est masquée : les voyageurs ne la voient plus."]
@@ -189,7 +189,7 @@
         function maj() {
           var z = $("simu"); if (!z) return;
           var p = parseFloat(F(f, "prix_nuit")) || 0, d = F(f, "devise");
-          z.innerHTML = p > 0 ? "Pour une nuit à <strong>" + esc(prix(p, d)) + "</strong>, Sundarly prend 10 % (" + esc(prix(p * 0.1, d)) + ") et <strong>vous recevez " + esc(prix(p * 0.9, d)) + "</strong>. Le ménage vous revient en totalité, sans commission." : "";
+          z.innerHTML = p > 0 ? "Pour une nuit à <strong>" + esc(prix(p, d)) + "</strong>, <strong>vous recevez " + esc(prix(p, d)) + "</strong>. Sundarly ne prend aucune commission." : "";
         }
         f.addEventListener("input", maj); maj();
       },
